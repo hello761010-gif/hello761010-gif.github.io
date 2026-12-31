@@ -317,6 +317,79 @@ footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justif
   .portrait{margin-top:0}
   section{padding-top:3.5rem}
 }
+
+/* ===== other-section themed deco (SCMP / Infographics / Podcast / StockScope / About / Contact / Hero) ===== */
+.g-scmp,.g-info,.g-pod{padding-bottom:196px}
+.g-scmp .group-art,.g-info .group-art,.g-pod .group-art{height:172px}
+.g-scmp .group-art{bottom:30px}
+.g-pod .group-head{padding-right:120px}
+.deco2{position:absolute;z-index:3;pointer-events:none}
+.deco2 g{transform-box:fill-box}
+/* SCMP printing press */
+.press-roller{transform-origin:center;animation:rollerSpin 2.6s linear infinite}
+.press-roller.rev{animation-direction:reverse}
+@keyframes rollerSpin{to{transform:rotate(360deg)}}
+.press-paper{animation:paperFeed 3.2s ease-in-out infinite}
+@keyframes paperFeed{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
+.press-lines{animation:paperFeed 3.2s ease-in-out infinite}
+.type-cursor{display:inline-block;width:.55em;height:1em;background:var(--red);vertical-align:-.12em;margin-left:.25em;animation:cursorBlink 1s steps(1) infinite}
+@keyframes cursorBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.ticker-strip{position:absolute;left:0;right:0;bottom:0;height:30px;background:var(--ink);color:var(--yellow);
+  overflow:hidden;white-space:nowrap;z-index:3;pointer-events:none;font-family:"Archivo";font-weight:800;font-size:.78rem;letter-spacing:.12em}
+.ticker-strip div{display:inline-block;padding:.42rem 0;animation:scroll 30s linear infinite}
+/* Infographics charts */
+.info-bar{transform-origin:50% 100%;animation:barGrow 3.4s ease-in-out infinite}
+@keyframes barGrow{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.info-line{stroke-dasharray:900;stroke-dashoffset:900;animation:lineDraw 5s ease-in-out infinite}
+@keyframes lineDraw{0%{stroke-dashoffset:900}55%,82%{stroke-dashoffset:0}100%{stroke-dashoffset:-900}}
+.info-donut{transform-origin:center;animation:donutSpin 9s linear infinite}
+@keyframes donutSpin{to{transform:rotate(360deg)}}
+.info-dot{animation:dotPulse 2.2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{opacity:.25}50%{opacity:1}}
+/* Podcast */
+.eq-bar{transform-origin:50% 100%;animation:eqBounce 1.15s ease-in-out infinite}
+@keyframes eqBounce{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.mic-wrap{top:1.1rem;right:1.2rem;width:92px}
+.mic-ring{transform-origin:center;animation:ringPulse 2.4s ease-out infinite}
+.mic-ring.r2{animation-delay:1.2s}
+@keyframes ringPulse{0%{transform:scale(.55);opacity:.75}100%{transform:scale(1.35);opacity:0}}
+.play-pulse{transform-origin:center;animation:playPulse 2s ease-in-out infinite}
+@keyframes playPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+/* StockScope */
+.stockscope{position:relative;overflow:hidden;padding-bottom:4.6rem}
+.stock-ticker{position:absolute;left:0;right:0;bottom:0;height:34px;background:#000;color:#7ee787;
+  overflow:hidden;white-space:nowrap;pointer-events:none;font-family:"Space Grotesk",monospace;font-weight:700;font-size:.85rem;letter-spacing:.06em;border-top:2px solid rgba(246,241,231,.35)}
+.stock-ticker div{display:inline-block;padding:.48rem 0;animation:scroll 26s linear infinite}
+.stock-ticker .dn{color:#ff7b72}
+.candle{transform-origin:50% 100%;animation:candleGrow 2.8s ease-in-out infinite}
+@keyframes candleGrow{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1)}}
+/* About / Contact collage stamps */
+#about{position:relative}
+.stamp{position:absolute;z-index:3;pointer-events:none;width:104px;transform:rotate(7deg)}
+.stamp-about{top:2.2rem;right:.4rem}
+.contact{position:relative;overflow:hidden}
+.stamp-contact{top:1.2rem;right:1.4rem;width:96px;transform:rotate(-8deg)}
+.postmark{position:absolute;z-index:3;pointer-events:none;width:150px;opacity:.55}
+.postmark-contact{top:.7rem;right:7.2rem;transform:rotate(-6deg)}
+.tape-strip{position:absolute;z-index:3;pointer-events:none;background:rgba(255,198,26,.8);
+  border:2px dashed rgba(22,19,14,.45);padding:.22rem 1.5rem;font-family:"Special Elite",monospace;font-size:.8rem}
+.tape-about{top:-14px;left:2.2rem;transform:rotate(-4deg)}
+/* Hero floating marks */
+.hero-star{position:absolute;z-index:1;pointer-events:none;font-family:"Archivo";font-weight:900;color:var(--red);
+  animation:starFloat 5s ease-in-out infinite}
+.hero-star.hs1{top:3.2rem;right:44%;font-size:2rem}
+.hero-star.hs2{bottom:2.4rem;left:.6rem;font-size:1.5rem;color:var(--teal);animation-delay:-2.4s}
+@keyframes starFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(24deg)}}
+@media(max-width:860px){
+  .g-scmp,.g-info,.g-pod{padding-bottom:158px}
+  .g-scmp .group-art,.g-info .group-art,.g-pod .group-art{height:134px}
+  .g-pod .group-head{padding-right:84px}.mic-wrap{width:66px;top:.8rem;right:.7rem}
+  .stamp-about{width:72px;top:1.4rem}.stamp-contact{width:68px}.postmark-contact{display:none}
+  .hero-star.hs1{right:6%;top:1.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .deco2,.deco2 *,.ticker-strip div,.stock-ticker div,.type-cursor,.hero-star,.candle{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -329,7 +402,7 @@ footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justif
   <a class="nav-cta" href="#contact">Contact Me</a>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero" id="top"><span class="hero-star hs1" aria-hidden="true">✦</span><span class="hero-star hs2" aria-hidden="true">✦</span>
   <div class="hero-grid">
     <div>
       <span class="hero-kicker">NO. 01 — DATA JOURNALISM PORTFOLIO</span>
@@ -350,13 +423,13 @@ footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justif
   INFOGRAPHICS ✦ DATA PRODUCTS ✦ FIELD REPORTING ✦ PYTHON / SQL / TABLEAU ✦ PODCASTS ✦ PHOTO STORIES ✦ INFOGRAPHICS ✦ DATA PRODUCTS ✦ FIELD REPORTING ✦ PYTHON / SQL / TABLEAU ✦ PODCASTS ✦ PHOTO STORIES ✦&nbsp;
 </div></div>
 
-<section id="about">
+<section id="about"><div class="stamp stamp-about" aria-hidden="true"><svg viewBox="0 0 120 140" aria-hidden="true"><rect x="4" y="4" width="112" height="132" fill="#fff" stroke="#16130e" stroke-width="3" stroke-dasharray="7 6"/><rect x="14" y="14" width="92" height="84" fill="#0e7c7b"/><circle cx="60" cy="48" r="17" fill="#ffc61a"/><path d="M14 98 L44 66 L66 86 L84 68 L106 98 Z" fill="#16130e"/><text x="60" y="118" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="15" fill="#16130e">HKBU</text><text x="60" y="132" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="10" fill="#e6392b">DATA · STORY</text></svg></div>
   <div class="sec-head reveal"><span class="sec-num">p.02</span><h2>About <span class="u">Me</span></h2><span class="sec-note">// the short version</span></div>
   <div class="about-grid">
     <div class="reveal">
       <p>I'm a senior at <b>Hong Kong Baptist University</b>, majoring in Journalism with a Data and Media Communication concentration. At the <b>South China Morning Post</b> I worked on the infographics and business desks — building visual stories on everything from El Niño to the EV race.</p>
       <p>On campus I serve as <b>Editor-in-Chief of the HKBU Data Journalism Practicum</b> and founded <b>HKBUJOUR</b>, the Journalism Department's Xiaohongshu account. In 2025 I led a four-person student reporting team to <b>Kruger National Park, South Africa</b>, reporting on rhino poaching and conservation.</p>
-      <div class="toolkit"><h3><span>My Toolkit</span></h3><div class="chips"><span>Python</span><span>SQL</span><span>Tableau</span><span>Flourish / Datawrapper</span><span>HTML/CSS/JavaScript</span><span>Figma</span></div><div class="langs">Mandarin native · English fluent · Cantonese: fluent listening, conversational speaking</div></div>
+      <div class="toolkit" style="position:relative"><span class="tape-strip tape-about" aria-hidden="true">field kit</span><h3><span>My Toolkit</span></h3><div class="chips"><span>Python</span><span>SQL</span><span>Tableau</span><span>Flourish / Datawrapper</span><span>HTML/CSS/JavaScript</span><span>Figma</span></div><div class="langs">Mandarin native · English fluent · Cantonese: fluent listening, conversational speaking</div></div>
     </div>
     <div class="reveal"><div class="about-photo"><img src="assets/about.jpg" alt="Thomas on assignment" loading="lazy"></div><div class="stats">
       <div class="stat"><div class="num">3.51</div><div class="lab">CGPA / 4.00 (3.83 latest semester)</div></div>
@@ -378,8 +451,19 @@ footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justif
     <button data-filter="podcast">Podcast</button>
   </div>
 
-  <div class="group g-scmp reveal" data-group="scmp">
-    <div class="group-head"><span class="gnum">01</span><h3>The SCMP Desk</h3><span class="gnote">// newsroom · data · business</span></div>
+  <div class="group g-scmp reveal" data-group="scmp"><svg class="group-art" viewBox="0 0 1200 172" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<ellipse cx="600" cy="160" rx="580" ry="9" fill="rgba(22,19,14,.18)"/>
+<g>
+<rect x="120" y="58" width="16" height="96" fill="#16130e"/><rect x="1010" y="58" width="16" height="96" fill="#16130e"/>
+<g class="press-paper"><rect x="180" y="86" width="820" height="44" fill="#fff" stroke="#16130e" stroke-width="3"/>
+<g class="press-lines" stroke="rgba(22,19,14,.55)" stroke-width="4"><path d="M205 100 h240 M470 100 h200 M700 100 h260 M205 116 h180 M420 116 h300 M750 116 h210"/></g>
+<rect x="180" y="86" width="120" height="44" fill="#e6392b" opacity=".88"/><text x="240" y="115" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="19" fill="#fff">EXTRA!</text></g>
+<g class="press-roller"><circle cx="330" cy="66" r="34" fill="#2244cc" stroke="#16130e" stroke-width="4"/><path d="M330 36 v60 M300 66 h60 M309 45 l42 42 M351 45 l-42 42" stroke="#fff" stroke-width="5"/><circle cx="330" cy="66" r="8" fill="#ffc61a" stroke="#16130e" stroke-width="3"/></g>
+<g class="press-roller rev"><circle cx="560" cy="140" r="28" fill="#0e7c7b" stroke="#16130e" stroke-width="4"/><path d="M560 116 v48 M536 140 h48 M543 123 l34 34 M577 123 l-34 34" stroke="#fff" stroke-width="5"/><circle cx="560" cy="140" r="7" fill="#ffc61a" stroke="#16130e" stroke-width="3"/></g>
+<g class="press-roller"><circle cx="790" cy="66" r="34" fill="#e6392b" stroke="#16130e" stroke-width="4"/><path d="M790 36 v60 M760 66 h60 M769 45 l42 42 M811 45 l-42 42" stroke="#fff" stroke-width="5"/><circle cx="790" cy="66" r="8" fill="#fff" stroke="#16130e" stroke-width="3"/></g>
+<path d="M120 154 h920" stroke="#16130e" stroke-width="5"/>
+</g></svg><div class="ticker-strip" aria-hidden="true"><div>BREAKING ✦ DATA DESK ✦ BUSINESS ✦ ECONOMY ✦ MARKETS ✦ CLIMATE ✦ BREAKING ✦ DATA DESK ✦ BUSINESS ✦ ECONOMY ✦ MARKETS ✦ CLIMATE ✦&nbsp;</div></div>
+    <div class="group-head"><span class="gnum">01</span><h3>The SCMP Desk</h3><span class="gnote">// newsroom · data · business<span class="type-cursor" aria-hidden="true"></span></span></div>
     <div class="works">
 <a class="card span7  reveal" data-cat="scmp" href="https://www.scmp.com/business/china-business/article/3363506/despite-geopolitical-tensions-chinas-rare-earth-producers-have-profitable-first-half" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SCMP</span><img src="assets/text-rare-earth.jpg" alt="Despite geopolitical tensions, China's rare earth producers have profitable first half" loading="lazy"></div><div class="body"><h3>Despite geopolitical tensions, China's rare earth producers have profitable first half</h3><p>Rare-earth producers post a profitable first half despite geopolitical tensions.</p><div class="meta">SCMP · Business</div><div class="more">Read more →</div></div></a>
 <a class="card span5 tilt-r reveal" data-cat="scmp" href="https://www.scmp.com/economy/china-economy/article/3363353/chinas-viral-dream-job-tough-labour-market-fuels-rush-unconventional-work" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SCMP</span><img src="assets/text-dream-job.jpg" alt="China's viral 'dream job': tough labour market fuels rush for unconventional work" loading="lazy"></div><div class="body"><h3>China's viral 'dream job': tough labour market fuels rush for unconventional work</h3><p>A tough labour market fuels a rush for unconventional work.</p><div class="meta">SCMP · Economy</div><div class="more">Read more →</div></div></a>
@@ -388,7 +472,17 @@ footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justif
 <a class="card span4 tilt-r reveal" data-cat="scmp" href="https://www.scmp.com/business/china-business/article/3362376/chinese-investors-rush-private-funds-pouring-us12-trillion-securities" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SCMP</span><img src="assets/text-private-funds.webp" alt="Chinese investors rush into private funds" loading="lazy"></div><div class="body"><h3>Chinese investors rush into private funds, pouring US$1.2 trillion into securities</h3><p>Chinese investors rush into private funds, pouring US$1.2 trillion into securities.</p><div class="meta">SCMP · Business</div><div class="more">Read more →</div></div></a>
     </div>
   </div>
-<div class="group g-info reveal" data-group="infographics">
+<div class="group g-info reveal" data-group="infographics"><svg class="group-art" viewBox="0 0 1200 172" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path d="M110 152 h880" stroke="#16130e" stroke-width="4"/><path d="M110 152 V22" stroke="#16130e" stroke-width="4"/>
+<g stroke="rgba(34,68,204,.35)" stroke-width="2" stroke-dasharray="6 7"><path d="M110 112 h880 M110 72 h880 M110 36 h880"/></g>
+<rect class="info-bar" style="animation-delay:0.00s" x="150" y="82" width="46" height="70" fill="#2244cc" stroke="#16130e" stroke-width="3"/><rect class="info-bar" style="animation-delay:-0.42s" x="222" y="42" width="46" height="110" fill="#e6392b" stroke="#16130e" stroke-width="3"/><rect class="info-bar" style="animation-delay:-0.84s" x="294" y="66" width="46" height="86" fill="#0e7c7b" stroke="#16130e" stroke-width="3"/><rect class="info-bar" style="animation-delay:-1.26s" x="366" y="20" width="46" height="132" fill="#ffc61a" stroke="#16130e" stroke-width="3"/><rect class="info-bar" style="animation-delay:-1.68s" x="438" y="56" width="46" height="96" fill="#ff7bac" stroke="#16130e" stroke-width="3"/><rect class="info-bar" style="animation-delay:-2.10s" x="510" y="30" width="46" height="122" fill="#2244cc" stroke="#16130e" stroke-width="3"/><rect class="info-bar" style="animation-delay:-2.52s" x="582" y="74" width="46" height="78" fill="#0e7c7b" stroke="#16130e" stroke-width="3"/><rect class="info-bar" style="animation-delay:-2.94s" x="654" y="48" width="46" height="104" fill="#e6392b" stroke="#16130e" stroke-width="3"/><circle class="info-dot" style="animation-delay:0.0s" cx="180" cy="26" r="6" fill="#2244cc"/><circle class="info-dot" style="animation-delay:-0.3s" cx="290" cy="26" r="6" fill="#2244cc"/><circle class="info-dot" style="animation-delay:-0.6s" cx="400" cy="26" r="6" fill="#2244cc"/><circle class="info-dot" style="animation-delay:-0.9s" cx="510" cy="26" r="6" fill="#2244cc"/><circle class="info-dot" style="animation-delay:-1.2s" cx="620" cy="26" r="6" fill="#2244cc"/><circle class="info-dot" style="animation-delay:-1.5s" cx="730" cy="26" r="6" fill="#2244cc"/><circle class="info-dot" style="animation-delay:-1.8s" cx="840" cy="26" r="6" fill="#2244cc"/><circle class="info-dot" style="animation-delay:-2.1s" cx="950" cy="26" r="6" fill="#2244cc"/>
+<polyline class="info-line" points="150,118 260,84 370,98 480,52 590,70 700,34 810,50 920,24" fill="none" stroke="#16130e" stroke-width="5" stroke-linejoin="round"/>
+<g transform="translate(1072,88)"><g class="info-donut">
+<circle r="52" fill="none" stroke="#2244cc" stroke-width="26" stroke-dasharray="196 131"/>
+<circle r="52" fill="none" stroke="#ffc61a" stroke-width="26" stroke-dasharray="82 245" stroke-dashoffset="-196"/>
+<circle r="52" fill="none" stroke="#e6392b" stroke-width="26" stroke-dasharray="49 278" stroke-dashoffset="-278"/>
+</g><circle r="37" fill="#eaf2ff" stroke="#16130e" stroke-width="3"/><text y="7" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="19" fill="#16130e">%</text></g>
+</svg>
     <div class="group-head"><span class="gnum">02</span><h3>Infographics</h3><span class="gnote">// charts that carry the story</span></div>
     <div class="works">
 <a class="card span7 tilt-l reveal" data-cat="infographics" href="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">INFOGRAPHICS · SCMP</span><img src="assets/info-elnino.jpg" alt="El Nino: the Pacific fever" loading="lazy"></div><div class="body"><h3>El Nino: the Pacific fever</h3><p>How a warming Pacific rewires weather, food prices and economies — visualised for the SCMP infographics desk.</p><div class="meta">South China Morning Post</div><div class="more">Read more →</div></div></a>
@@ -521,7 +615,7 @@ footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justif
     <div class="works">
 <a class="card span4  reveal" data-cat="south-africa" href="https://jour.hkbu.edu.hk/en/news-and-events/2026/01/14/south-africa-report-2025/sawed-off-horns-the-rhinos-trade-off-for-survival-in-south-africa/" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SOUTH AFRICA</span><img src="assets/text-rhino.jpg" alt="Sawed-Off Horns: The Rhino's Trade-Off for Survival in South Africa" loading="lazy"></div><div class="body"><h3>Sawed-Off Horns: The Rhino's Trade-Off for Survival in South Africa</h3><p>Dehorning rhinos to save them — field reporting from Kruger National Park.</p><div class="meta">HKBU Journalism · South Africa Report</div><div class="more">Read more →</div></div></a>
 <a class="card span4 tilt-l reveal" data-cat="south-africa" href="https://www.scmp.com/lifestyle/travel-leisure/article/3359904/krugers-backstory-conservationists-protecting-south-africas-wildlife" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SCMP</span><img src="assets/text-kruger-backstory.jpg" alt="Kruger's backstory: the conservationists protecting South Africa's wildlife" loading="lazy"></div><div class="body"><h3>Kruger's backstory: the conservationists protecting South Africa's wildlife</h3><p>The conservationists protecting South Africa's wildlife, behind the scenes at Kruger.</p><div class="meta">SCMP · Travel & Leisure</div><div class="more">Read more →</div></div></a>
-<a class="card span4  reveal" data-cat="south-africa" href="https://www.instagram.com/p/DOxJlrQiR8y/" target="_blank" rel="noopener"><div class="cover c-green"><span class="tag">PHOTO STORY</span><span class="big">Kruger<br>Safari</span></div><div class="body"><h3>南非克魯格國家公園 年迎過百萬人次遊猎</h3><p>Kruger National Park welcomes over a million safari visitors a year.</p><div class="meta">Photo essay · South Africa · Instagram</div><div class="more">Read more →</div></div></a>
+<a class="card span4  reveal" data-cat="south-africa" href="https://www.instagram.com/p/DOxJlrQiR8y/" target="_blank" rel="noopener"><div class="cover c-green"><span class="tag">PHOTO STORY</span><img src="assets/photo-kruger.jpg" alt="南非克魯格國家公園 年迎過百萬人次遊猎" loading="lazy"></div><div class="body"><h3>南非克魯格國家公園 年迎過百萬人次遊猎</h3><p>Kruger National Park welcomes over a million safari visitors a year.</p><div class="meta">Photo essay · South Africa · Instagram</div><div class="more">Read more →</div></div></a>
     </div>
   </div>
 <div class="group g-me reveal" data-group="middle-east"><div class="arches"></div><svg class="group-art" viewBox="0 0 1200 214" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g fill="rgba(96,54,10,.5)">
@@ -578,18 +672,28 @@ footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justif
 <a class="card span8  reveal" data-cat="middle-east" href="https://www.instagram.com/p/DO9xK2mE4rT/" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">PHOTO STORY</span><img src="assets/photo-doha.jpg" alt="Doha's Falcon Souq keeps a century-old tradition alive" loading="lazy"></div><div class="body"><h3>Doha's Falcon Souq keeps a century-old tradition alive</h3><p>In Souq Waqif, falcons are heritage, status and serious money.</p><div class="meta">Photo essay · Doha · Instagram</div><div class="more">Read more →</div></div></a>
     </div>
   </div>
-<div class="group g-pod reveal" data-group="podcast">
+<div class="group g-pod reveal" data-group="podcast"><svg class="group-art" viewBox="0 0 1200 172" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<path d="M40 152 h1120" stroke="#16130e" stroke-width="4"/><rect class="eq-bar" style="animation-delay:0.00s" x="70" y="118" width="15" height="34" rx="7" fill="#6c3fd4" opacity=".8"/><rect class="eq-bar" style="animation-delay:-0.09s" x="100" y="81" width="15" height="71" rx="7" fill="#ff7bac" opacity=".8"/><rect class="eq-bar" style="animation-delay:-0.18s" x="130" y="44" width="15" height="108" rx="7" fill="#2244cc" opacity=".8"/><rect class="eq-bar" style="animation-delay:-0.27s" x="160" y="99" width="15" height="53" rx="7" fill="#0e7c7b" opacity=".8"/><rect class="eq-bar" style="animation-delay:-0.36s" x="190" y="62" width="15" height="90" rx="7" fill="#6c3fd4" opacity=".8"/><rect class="eq-bar" style="animation-delay:-0.45s" x="220" y="117" width="15" height="35" rx="7" fill="#ff7bac" opacity=".8"/><rect class="eq-bar" style="animation-delay:-0.54s" x="250" y="80" width="15" height="72" rx="7" fill="#2244cc" opacity=".8"/><rect class="eq-bar" style="animation-delay:-0.63s" x="280" y="43" width="15" height="109" rx="7" fill="#0e7c7b" opacity=".8"/><rect class="eq-bar" style="animation-delay:-0.72s" x="310" y="98" width="15" height="54" rx="7" fill="#6c3fd4" opacity=".8"/><rect class="eq-bar" style="animation-delay:-0.81s" x="340" y="61" width="15" height="91" rx="7" fill="#ff7bac" opacity=".8"/><rect class="eq-bar" style="animation-delay:-0.90s" x="370" y="116" width="15" height="36" rx="7" fill="#2244cc" opacity=".8"/><rect class="eq-bar" style="animation-delay:-0.99s" x="400" y="79" width="15" height="73" rx="7" fill="#0e7c7b" opacity=".8"/><rect class="eq-bar" style="animation-delay:-1.08s" x="430" y="42" width="15" height="110" rx="7" fill="#6c3fd4" opacity=".8"/><rect class="eq-bar" style="animation-delay:-1.17s" x="460" y="97" width="15" height="55" rx="7" fill="#ff7bac" opacity=".8"/><rect class="eq-bar" style="animation-delay:-1.26s" x="490" y="60" width="15" height="92" rx="7" fill="#2244cc" opacity=".8"/><rect class="eq-bar" style="animation-delay:-1.35s" x="520" y="115" width="15" height="37" rx="7" fill="#0e7c7b" opacity=".8"/><rect class="eq-bar" style="animation-delay:-1.44s" x="550" y="78" width="15" height="74" rx="7" fill="#6c3fd4" opacity=".8"/><rect class="eq-bar" style="animation-delay:-1.53s" x="580" y="41" width="15" height="111" rx="7" fill="#ff7bac" opacity=".8"/><rect class="eq-bar" style="animation-delay:-1.62s" x="610" y="96" width="15" height="56" rx="7" fill="#2244cc" opacity=".8"/><rect class="eq-bar" style="animation-delay:-1.71s" x="640" y="59" width="15" height="93" rx="7" fill="#0e7c7b" opacity=".8"/><rect class="eq-bar" style="animation-delay:-1.80s" x="670" y="114" width="15" height="38" rx="7" fill="#6c3fd4" opacity=".8"/><rect class="eq-bar" style="animation-delay:-1.89s" x="700" y="77" width="15" height="75" rx="7" fill="#ff7bac" opacity=".8"/><rect class="eq-bar" style="animation-delay:-1.98s" x="730" y="40" width="15" height="112" rx="7" fill="#2244cc" opacity=".8"/><rect class="eq-bar" style="animation-delay:-2.07s" x="760" y="95" width="15" height="57" rx="7" fill="#0e7c7b" opacity=".8"/><rect class="eq-bar" style="animation-delay:-2.16s" x="790" y="58" width="15" height="94" rx="7" fill="#6c3fd4" opacity=".8"/><rect class="eq-bar" style="animation-delay:-2.25s" x="820" y="113" width="15" height="39" rx="7" fill="#ff7bac" opacity=".8"/><rect class="eq-bar" style="animation-delay:-2.34s" x="850" y="76" width="15" height="76" rx="7" fill="#2244cc" opacity=".8"/><rect class="eq-bar" style="animation-delay:-2.43s" x="880" y="39" width="15" height="113" rx="7" fill="#0e7c7b" opacity=".8"/><rect class="eq-bar" style="animation-delay:-2.52s" x="910" y="94" width="15" height="58" rx="7" fill="#6c3fd4" opacity=".8"/><rect class="eq-bar" style="animation-delay:-2.61s" x="940" y="57" width="15" height="95" rx="7" fill="#ff7bac" opacity=".8"/><rect class="eq-bar" style="animation-delay:-2.70s" x="970" y="112" width="15" height="40" rx="7" fill="#2244cc" opacity=".8"/><rect class="eq-bar" style="animation-delay:-2.79s" x="1000" y="75" width="15" height="77" rx="7" fill="#0e7c7b" opacity=".8"/><rect class="eq-bar" style="animation-delay:-2.88s" x="1030" y="38" width="15" height="114" rx="7" fill="#6c3fd4" opacity=".8"/><rect class="eq-bar" style="animation-delay:-2.97s" x="1060" y="93" width="15" height="59" rx="7" fill="#ff7bac" opacity=".8"/><rect class="eq-bar" style="animation-delay:-3.06s" x="1090" y="56" width="15" height="96" rx="7" fill="#2244cc" opacity=".8"/><rect class="eq-bar" style="animation-delay:-3.15s" x="1120" y="111" width="15" height="41" rx="7" fill="#0e7c7b" opacity=".8"/>
+<g transform="translate(90,58)"><g class="play-pulse"><circle r="34" fill="#e6392b" stroke="#16130e" stroke-width="4"/><path d="M-9 -15 L20 0 L-9 15 Z" fill="#fff"/></g></g>
+</svg><svg class="deco2 mic-wrap" viewBox="0 0 120 150" aria-hidden="true">
+<circle class="mic-ring" cx="60" cy="52" r="42" fill="none" stroke="#6c3fd4" stroke-width="4"/>
+<circle class="mic-ring r2" cx="60" cy="52" r="42" fill="none" stroke="#ff7bac" stroke-width="4"/>
+<rect x="42" y="12" width="36" height="66" rx="18" fill="#16130e"/>
+<g stroke="#f6f1e7" stroke-width="3"><path d="M46 28 h28 M46 40 h28 M46 52 h28 M46 64 h28"/></g>
+<path d="M30 52 a30 34 0 0 0 60 0" fill="none" stroke="#16130e" stroke-width="6" stroke-linecap="round"/>
+<path d="M60 90 v34 M38 138 h44" stroke="#16130e" stroke-width="7" stroke-linecap="round"/>
+<circle cx="60" cy="45" r="7" fill="#e6392b"/></svg>
     <div class="group-head"><span class="gnum">05</span><h3>Podcast</h3><span class="gnote">// voices from campus</span></div>
     <div class="works">
-<article class="card span6 tilt-r reveal" data-cat="podcast"><div class="cover c-red"><span class="tag">PODCAST</span><img src="assets/podcast-iwd.jpg" alt="International Women's Day: memories of women on HKBU campus" loading="lazy"></div><div class="body"><h3>International Women's Day: memories of women on HKBU campus</h3><p>Voices from campus on womanhood, memory and change — an audio feature for IWD.</p><div class="meta">Audio · Interview</div><div class="more">Link coming soon</div></div></article>
-<article class="card span6  reveal" data-cat="podcast"><div class="cover c-red"><span class="tag">PODCAST</span><img src="assets/podcast-nushu.jpg" alt="'Nüshu' Women-Only Language Exhibition Held at HKBU" loading="lazy"></div><div class="body"><h3>'Nüshu' Women-Only Language Exhibition Held at HKBU</h3><p>Inside the exhibition of Nüshu, the secret script created by women in Hunan.</p><div class="meta">Audio · Culture</div><div class="more">Link coming soon</div></div></article>
+<a class="card span6 tilt-r reveal" data-cat="podcast" href="https://drive.google.com/drive/folders/16FjRXxH6zRjwTl-VfDk4W44HA_caasFK" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">PODCAST</span><img src="assets/podcast-iwd.jpg" alt="International Women's Day: memories of women on HKBU campus" loading="lazy"></div><div class="body"><h3>International Women's Day: memories of women on HKBU campus</h3><p>Voices from campus on womanhood, memory and change — an audio feature for IWD.</p><div class="meta">Audio · Interview</div><div class="more">Listen →</div></div></a>
+<a class="card span6  reveal" data-cat="podcast" href="https://drive.google.com/drive/folders/1i7s8GWwbpcjP4Ya1QTyS_jLtcF8eowpz" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">PODCAST</span><img src="assets/podcast-nushu.jpg" alt="'Nüshu' Women-Only Language Exhibition Held at HKBU" loading="lazy"></div><div class="body"><h3>'Nüshu' Women-Only Language Exhibition Held at HKBU</h3><p>Inside the exhibition of Nüshu, the secret script created by women in Hunan.</p><div class="meta">Audio · Culture</div><div class="more">Listen →</div></div></a>
     </div>
   </div>
 </section>
 
 <section id="stockscope">
   <div class="sec-head reveal"><span class="sec-num">p.04</span><h2>Data <span class="u">Product</span></h2><span class="sec-note">// not just articles</span></div>
-  <div class="stockscope reveal">
+  <div class="stockscope reveal"><div class="stock-ticker" aria-hidden="true"><div>NVDA ▲ 3.2% &nbsp;·&nbsp; AAPL ▲ 1.1% &nbsp;·&nbsp; <span class="dn">TSLA ▼ 0.8%</span> &nbsp;·&nbsp; MSFT ▲ 2.0% &nbsp;·&nbsp; QQQ ▲ 1.6% &nbsp;·&nbsp; <span class="dn">META ▼ 0.4%</span> &nbsp;·&nbsp; AMZN ▲ 2.7% &nbsp;·&nbsp; SPY ▲ 0.9% &nbsp;·&nbsp; NVDA ▲ 3.2% &nbsp;·&nbsp; AAPL ▲ 1.1% &nbsp;·&nbsp; <span class="dn">TSLA ▼ 0.8%</span> &nbsp;·&nbsp; MSFT ▲ 2.0% &nbsp;·&nbsp; QQQ ▲ 1.6% &nbsp;·&nbsp; <span class="dn">META ▼ 0.4%</span> &nbsp;·&nbsp; AMZN ▲ 2.7% &nbsp;·&nbsp; SPY ▲ 0.9% &nbsp;·&nbsp;</div></div>
     <div>
       <h3>StockScope — <span>US Stock Research &amp; Learning Dashboard</span></h3>
       <p>A live web app built with Python and Streamlit that combines a US-stock market dashboard with a beginner learning course — market overview, stock screener, individual stock research, and interactive lessons on technical analysis.</p>
@@ -600,7 +704,7 @@ footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justif
       <svg viewBox="0 0 400 300" preserveAspectRatio="none">
         <polyline points="0,240 50,215 90,228 140,175 185,190 230,130 275,148 320,82 400,45"
           fill="none" stroke="#ffc61a" stroke-width="6" stroke-linejoin="round"/>
-        <polyline points="0,265 60,250 120,255 180,225 240,205 300,180 400,150"
+        <g class="candle" style="animation-delay:0.0s"><path d="M47 194 v82" stroke="#7ee787" stroke-width="4"/><rect x="36" y="210" width="22" height="52" fill="#7ee787" stroke="#16130e" stroke-width="2.5"/></g><g class="candle" style="animation-delay:-0.4s"><path d="M97 180 v94" stroke="#7ee787" stroke-width="4"/><rect x="86" y="196" width="22" height="64" fill="#7ee787" stroke="#16130e" stroke-width="2.5"/></g><g class="candle" style="animation-delay:-0.8s"><path d="M147 198 v74" stroke="#ff7b72" stroke-width="4"/><rect x="136" y="214" width="22" height="44" fill="#ff7b72" stroke="#16130e" stroke-width="2.5"/></g><g class="candle" style="animation-delay:-1.2s"><path d="M197 152 v102" stroke="#7ee787" stroke-width="4"/><rect x="186" y="168" width="22" height="72" fill="#7ee787" stroke="#16130e" stroke-width="2.5"/></g><g class="candle" style="animation-delay:-1.6s"><path d="M247 166 v80" stroke="#ff7b72" stroke-width="4"/><rect x="236" y="182" width="22" height="50" fill="#ff7b72" stroke="#16130e" stroke-width="2.5"/></g><g class="candle" style="animation-delay:-2.0s"><path d="M297 122 v110" stroke="#7ee787" stroke-width="4"/><rect x="286" y="138" width="22" height="80" fill="#7ee787" stroke="#16130e" stroke-width="2.5"/></g><g class="candle" style="animation-delay:-2.4s"><path d="M347 96 v96" stroke="#7ee787" stroke-width="4"/><rect x="336" y="112" width="22" height="66" fill="#7ee787" stroke="#16130e" stroke-width="2.5"/></g><polyline points="0,265 60,250 120,255 180,225 240,205 300,180 400,150"
           fill="none" stroke="#ff7bac" stroke-width="4" stroke-dasharray="10 8"/>
       </svg>
     </div>
@@ -608,7 +712,7 @@ footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justif
 </section>
 
 <section id="contact">
-  <div class="contact reveal">
+  <div class="contact reveal"><div class="postmark postmark-contact" aria-hidden="true"><svg viewBox="0 0 180 90" aria-hidden="true"><circle cx="45" cy="45" r="38" fill="none" stroke="#16130e" stroke-width="3"/><circle cx="45" cy="45" r="29" fill="none" stroke="#16130e" stroke-width="2"/><text x="45" y="42" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="13" fill="#16130e">HONG KONG</text><text x="45" y="58" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="11" fill="#16130e">2027</text><g stroke="#16130e" stroke-width="3" fill="none"><path d="M92 28 q14 -8 28 0 t28 0 t28 0"/><path d="M92 45 q14 -8 28 0 t28 0 t28 0"/><path d="M92 62 q14 -8 28 0 t28 0 t28 0"/></g></svg></div><div class="stamp stamp-contact" aria-hidden="true"><svg viewBox="0 0 120 140" aria-hidden="true"><rect x="4" y="4" width="112" height="132" fill="#fff" stroke="#16130e" stroke-width="3" stroke-dasharray="7 6"/><rect x="14" y="14" width="92" height="84" fill="#0e7c7b"/><circle cx="60" cy="48" r="17" fill="#ffc61a"/><path d="M14 98 L44 66 L66 86 L84 68 L106 98 Z" fill="#16130e"/><text x="60" y="118" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="15" fill="#16130e">HKBU</text><text x="60" y="132" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="10" fill="#e6392b">DATA · STORY</text></svg></div>
     <h2>Get in<br>Touch!</h2>
     <div class="contact-grid">
       <div><h4>EMAIL</h4><a href="mailto:hello761010@gmail.com">hello761010@gmail.com</a></div>
