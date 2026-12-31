@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIU Dake Thomas | Data Journalism Portfolio</title>
+<meta name="description" content="LIU Dake Thomas — final-year HKBU Journalism (Data and Media Communication) student, SCMP infographics intern. Infographics, data products, text stories, photo stories and podcasts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;0,900;1,900&family=Space+Grotesk:wght@400;500;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f1e7; --ink:#16130e; --red:#e6392b; --yellow:#ffc61a;
+  --teal:#0e7c7b; --blue:#2244cc; --pink:#ff7bac; --cream:#fffaf0;
+  --shadow:8px 8px 0 var(--ink);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;overflow-x:hidden}
+::selection{background:var(--yellow)}
+h1,h2,h3,.display{font-family:"Archivo",sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:3px solid var(--ink);
+  display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.4rem;gap:1rem;flex-wrap:wrap}
+.logo{font-family:"Archivo";font-weight:900;font-size:1.15rem;letter-spacing:-.02em}
+.logo em{font-style:normal;background:var(--red);color:#fff;padding:.05em .35em;transform:rotate(-2deg);display:inline-block}
+.nav-links{display:flex;gap:1.1rem;flex-wrap:wrap;font-weight:700;font-size:.92rem}
+.nav-links a{position:relative;padding:.15rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:4px;width:0;background:var(--yellow);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--ink);color:var(--paper);padding:.45rem 1rem;font-weight:700;border:3px solid var(--ink);transition:.2s}
+.nav-cta:hover{background:var(--yellow);color:var(--ink);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:4.5rem 1.4rem 5rem;max-width:1240px;margin:0 auto}
+.hero-kicker{display:inline-block;background:var(--teal);color:#fff;font-weight:700;letter-spacing:.18em;
+  font-size:.8rem;padding:.4rem .9rem;transform:rotate(-1.5deg);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.hero h1{font-size:clamp(3.4rem,11vw,8.5rem);line-height:.88;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin:1.4rem 0 .4rem}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:3px var(--ink)}
+.hero h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%)}
+.hero-sub{font-size:clamp(1.05rem,2.4vw,1.45rem);font-weight:500;max-width:640px;line-height:1.5}
+.hero-sub b{background:var(--pink);padding:0 .3em;border:2px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:2.5rem;align-items:end}
+.portrait{position:relative;transform:rotate(2.5deg)}
+.portrait .ph{aspect-ratio:4/5;border:3px solid var(--ink);box-shadow:var(--shadow);
+  background:
+    radial-gradient(circle at 78% 18%,var(--yellow) 0 12%,transparent 13%),
+    repeating-linear-gradient(-45deg,transparent 0 26px,rgba(22,19,14,.14) 26px 28px),
+    linear-gradient(160deg,var(--red),#8f1d12);
+  display:flex;align-items:flex-end;padding:1.2rem}
+.portrait .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .ph{position:relative;overflow:hidden}
+.portrait .ph span{position:relative;z-index:1;font-family:"Archivo";font-weight:900;color:#fff;font-size:clamp(2rem,5vw,3.4rem);line-height:.95;text-transform:uppercase}
+.portrait .tape{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  background:rgba(255,198,26,.85);border:2px dashed rgba(22,19,14,.5);padding:.25rem 1.6rem;
+  font-family:"Special Elite",monospace;font-size:.85rem}
+.sticker{position:absolute;font-weight:900;font-family:"Archivo";border:3px solid var(--ink);
+  padding:.5rem .9rem;box-shadow:5px 5px 0 var(--ink);font-size:.95rem}
+.sticker.s1{background:var(--yellow);left:-2.2rem;bottom:16%;transform:rotate(-7deg)}
+.sticker.s2{background:#fff;right:-1rem;top:8%;transform:rotate(6deg)}
+.hero-ctas{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap}
+.btn{display:inline-block;font-weight:900;font-family:"Archivo";padding:.9rem 1.8rem;border:3px solid var(--ink);
+  font-size:1rem;transition:.18s;background:#fff}
+.btn.primary{background:var(--red);color:#fff;box-shadow:var(--shadow)}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;border-block:3px solid var(--ink);transform:rotate(-1deg) scale(1.02)}
+.marquee div{display:inline-block;padding:.55rem 0;font-family:"Archivo";font-weight:800;letter-spacing:.12em;animation:scroll 26s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- SECTIONS ---------- */
+section{max-width:1240px;margin:0 auto;padding:5rem 1.4rem 2rem}
+.sec-head{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:2.6rem;flex-wrap:wrap}
+.sec-num{font-family:"Special Elite",monospace;background:var(--ink);color:var(--yellow);padding:.3rem .7rem;transform:rotate(-3deg);font-size:1rem}
+.sec-head h2{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.sec-head h2 .u{box-shadow:inset 0 -.32em var(--pink)}
+.sec-note{font-family:"Special Elite",monospace;opacity:.75}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:start}
+.about-grid p{font-size:1.12rem;line-height:1.75;margin-bottom:1.2rem}
+.about-grid p b{background:var(--yellow);padding:0 .25em}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.stat{border:3px solid var(--ink);padding:1.2rem;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.stat:nth-child(1){transform:rotate(-1.5deg);background:var(--yellow)}
+.stat:nth-child(2){transform:rotate(1.2deg) translateY(.6rem)}
+.stat:nth-child(3){transform:rotate(1deg);background:var(--pink)}
+.stat:nth-child(4){transform:rotate(-1deg) translateY(.6rem);background:#bfe8e7}
+.stat .num{font-family:"Archivo";font-weight:900;font-size:2.4rem;line-height:1}
+.stat .lab{font-weight:700;font-size:.9rem;margin-top:.35rem}
+
+.about-photo{border:3px solid var(--ink);box-shadow:var(--shadow);transform:rotate(-1.5deg);margin-bottom:1.6rem;overflow:hidden}
+.about-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+a.card:hover h3{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:4px}
+.card .more{margin-top:.7rem;font-family:Archivo;font-weight:900;font-size:.85rem}
+/* filters */
+.filters{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.filters button{font-family:"Archivo";font-weight:800;font-size:.95rem;padding:.55rem 1.3rem;cursor:pointer;
+  background:#fff;border:3px solid var(--ink);transition:.15s}
+.filters button:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.filters button.active{background:var(--ink);color:var(--yellow)}
+
+/* work cards */
+.works{display:grid;grid-template-columns:repeat(12,1fr);gap:1.6rem}
+.card{border:3px solid var(--ink);background:#fff;box-shadow:var(--shadow);overflow:hidden;
+  transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.card:hover{transform:translate(-4px,-4px) rotate(-.4deg);box-shadow:13px 13px 0 var(--ink)}
+.card .cover{aspect-ratio:16/10;position:relative;display:flex;align-items:flex-end;padding:1rem;border-bottom:3px solid var(--ink)}
+.card .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .cover .big{position:relative;z-index:1;font-family:"Archivo";font-weight:900;color:#fff;font-size:clamp(1.6rem,3.4vw,2.6rem);
+  line-height:.95;text-transform:uppercase;text-shadow:3px 3px 0 rgba(22,19,14,.85)}
+.tag{position:absolute;z-index:2;top:.8rem;left:.8rem;font-family:"Archivo";font-weight:900;font-size:.72rem;
+  letter-spacing:.1em;padding:.3rem .7rem;border:2.5px solid var(--ink);background:var(--yellow);transform:rotate(-3deg)}
+.card .body{padding:1.1rem 1.2rem 1.3rem}
+.card h3{font-size:1.22rem;font-weight:800;line-height:1.25;margin-bottom:.45rem}
+.card p{line-height:1.55;font-size:.98rem;opacity:.88}
+.card .meta{margin-top:.8rem;font-family:"Special Elite",monospace;font-size:.85rem;opacity:.7}
+.span7{grid-column:span 7}.span5{grid-column:span 5}.span6{grid-column:span 6}.span4{grid-column:span 4}.span8{grid-column:span 8}
+.tilt-l{transform:rotate(-.8deg)}.tilt-r{transform:rotate(.8deg) translateY(1.2rem)}
+.c-red{background:linear-gradient(150deg,var(--red),#7d170d)}
+.c-teal{background:repeating-linear-gradient(45deg,var(--teal) 0 34px,#0a5f5e 34px 68px)}
+.c-blue{background:radial-gradient(circle at 82% 20%,var(--yellow) 0 14%,transparent 15%),linear-gradient(150deg,var(--blue),#101f5e)}
+.c-pink{background:repeating-radial-gradient(circle at 20% 30%,var(--pink) 0 26px,#e85d92 26px 52px)}
+.c-ink{background:repeating-linear-gradient(0deg,#241f16 0 22px,#16130e 22px 44px)}
+.c-gold{background:linear-gradient(150deg,#e8a13a,#9c5c10)}
+.c-green{background:linear-gradient(150deg,#3f7d3a,#1d4420)}
+.c-purple{background:linear-gradient(150deg,#6c3fd4,#381a7d)}
+.hidden{display:none!important}
+
+/* stockscope */
+.stockscope{background:var(--ink);color:var(--paper);border:3px solid var(--ink);box-shadow:12px 12px 0 var(--red);
+  padding:2.6rem;display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:center;transform:rotate(-.5deg)}
+.stockscope h3{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;line-height:1.05;margin-bottom:1rem}
+.stockscope h3 span{color:var(--yellow)}
+.stockscope p{line-height:1.7;font-size:1.05rem;opacity:.92;margin-bottom:1.6rem}
+.chart{border:3px solid var(--paper);aspect-ratio:4/3;position:relative;overflow:hidden;
+  background:
+   linear-gradient(rgba(246,241,231,.14) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(246,241,231,.14) 1px,transparent 1px);
+  background-size:12.5% 16.6%}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart .live{position:absolute;top:.7rem;right:.7rem;background:var(--red);color:#fff;font-weight:900;
+  font-size:.75rem;padding:.25rem .7rem;letter-spacing:.12em;border:2px solid var(--paper)}
+
+/* contact */
+.contact{background:var(--yellow);border:3px solid var(--ink);box-shadow:12px 12px 0 var(--ink);
+  padding:3rem 2.6rem;transform:rotate(.5deg);margin-bottom:5rem}
+.contact h2{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:900;text-transform:uppercase;line-height:.95}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.2rem}
+.contact-grid h4{font-family:"Archivo";font-weight:900;letter-spacing:.14em;font-size:.85rem;margin-bottom:.6rem}
+.contact-grid a,.contact-grid div{font-size:1.12rem;font-weight:700;line-height:1.6;word-break:break-word}
+.contact-grid a{border-bottom:3px solid var(--ink)}
+.contact-grid a:hover{background:var(--ink);color:var(--yellow)}
+
+footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;font-weight:700;max-width:1240px;margin:0 auto}
+#toTop{position:fixed;right:1.4rem;bottom:1.4rem;z-index:100;width:54px;height:54px;border-radius:50%;
+  background:var(--red);color:#fff;border:3px solid var(--ink);font-size:1.4rem;font-weight:900;cursor:pointer;
+  box-shadow:5px 5px 0 var(--ink);opacity:0;pointer-events:none;transition:.25s}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-4px)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.tilt-l.in{transform:rotate(-.8deg)}
+.reveal.tilt-r.in{transform:rotate(.8deg) translateY(1.2rem)}
+
+@media(max-width:860px){
+  .hero-grid,.about-grid,.stockscope{grid-template-columns:1fr}
+  .span7,.span5,.span6,.span4,.span8{grid-column:span 12}
+  .tilt-r{transform:rotate(.8deg)}
+  .reveal.tilt-r.in{transform:rotate(.8deg)}
+  .contact-grid{grid-template-columns:1fr}
+  .sticker.s1{left:-.4rem}.sticker.s2{right:-.2rem}
+  .nav-links{display:none}
+  section{padding-top:3.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">LIU DAKE <em>THOMAS</em></a>
+  <div class="nav-links">
+    <a href="#about">About</a><a href="#work">Work</a><a href="#stockscope">StockScope</a><a href="#contact">Contact</a>
+  </div>
+  <a class="nav-cta" href="#contact">Contact Me</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-kicker">ISSUE NO. 01 — DATA JOURNALISM PORTFOLIO</span>
+      <h1>Liu Dake<br><span class="outline">Thomas</span><br><span class="hl">Tells Stories</span><br>With Data.</h1>
+      <p class="hero-sub">Final-year <b>Journalism</b> student at HKBU (Data and Media Communication), infographics intern at the <b>South China Morning Post</b>. I turn numbers, field reporting and code into stories people actually finish reading.</p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="#work">View My Work ↓</a>
+        <a class="btn" href="#contact">Contact Me</a>
+      </div>
+    </div>
+    <div class="portrait reveal">
+      <div class="tape">★ editor's pick ★</div>
+      <div class="ph"><img src="assets/hero-portrait.jpg" alt="LIU Dake Thomas portrait"></div>
+      <div class="sticker s1">SCMP INTERN</div>
+      <div class="sticker s2">HKBU '27</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  INFOGRAPHICS ✦ DATA PRODUCTS ✦ FIELD REPORTING ✦ PYTHON / SQL / TABLEAU ✦ PODCASTS ✦ PHOTO STORIES ✦ INFOGRAPHICS ✦ DATA PRODUCTS ✦ FIELD REPORTING ✦ PYTHON / SQL / TABLEAU ✦ PODCASTS ✦ PHOTO STORIES ✦&nbsp;
+</div></div>
+
+<section id="about">
+  <div class="sec-head reveal"><span class="sec-num">p.02</span><h2>About <span class="u">Me</span></h2><span class="sec-note">// the short version</span></div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p>I'm a senior at <b>Hong Kong Baptist University</b>, majoring in Journalism with a Data and Media Communication concentration. At the <b>South China Morning Post</b> I worked on the infographics and business desks — building visual stories on everything from El Niño to the EV race.</p>
+      <p>On campus I serve as <b>Editor-in-Chief of the HKBU Data Journalism Practicum</b> and founded <b>HKBUJOUR</b>, the Journalism Department's Xiaohongshu account. In 2025 I led a four-person student reporting team to <b>Kruger National Park, South Africa</b>, reporting on rhino poaching and conservation.</p>
+      <p>My toolkit: Python, SQL, Tableau, Flourish / Datawrapper, HTML/CSS/JavaScript and Figma. Mandarin native, English fluent, Cantonese conversational.</p>
+    </div>
+    <div class="reveal"><div class="about-photo"><img src="assets/about.jpg" alt="Thomas on assignment" loading="lazy"></div><div class="stats">
+      <div class="stat"><div class="num">3.51</div><div class="lab">CGPA / 4.00 (3.83 latest semester)</div></div>
+      <div class="stat"><div class="num">×4</div><div class="lab">Dean's List</div></div>
+      <div class="stat"><div class="num">×2</div><div class="lab">President's Honour Roll</div></div>
+      <div class="stat"><div class="num">15+</div><div class="lab">Published works &amp; counting</div></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="sec-head reveal"><span class="sec-num">p.03</span><h2>Selected <span class="u">Work</span></h2><span class="sec-note">// filter by flavour</span></div>
+  <div class="filters reveal" role="tablist">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="infographics">Infographics</button>
+    <button data-filter="text">Text Story</button>
+    <button data-filter="photo">Photo Story</button>
+    <button data-filter="podcast">Podcast</button>
+  </div>
+
+  <div class="works" id="works">
+<a class="card span7 tilt-l reveal" data-cat="infographics" href="https://multimedia.scmp.com/infographics/news/world/article/3356851/el_nino_la_nina/" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">INFOGRAPHICS · SCMP</span><img src="assets/info-elnino.jpg" alt="El Nino: the Pacific fever" loading="lazy"></div><div class="body"><h3>El Nino: the Pacific fever</h3><p>How a warming Pacific rewires weather, food prices and economies — visualised for the SCMP infographics desk.</p><div class="meta">South China Morning Post</div><div class="more">Read more →</div></div></a>
+<a class="card span5 tilt-r reveal" data-cat="infographics" href="https://hkbueduhk-my.sharepoint.com/:b:/g/personal/23202139_life_hkbu_edu_hk/IQDHv1Y5mFf6Q6LxYlZ0kCjvAWoKBYhS5k4s8Y_6XkOIBrHkqZ?e=ZvXyW1" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">INFOGRAPHICS</span><img src="assets/info-ev.jpg" alt="內地車企「逐鹿」香港電動車市場：機遇與挑戰並存" loading="lazy"></div><div class="body"><h3>內地車企「逐鹿」香港電動車市場：機遇與挑戰並存</h3><p>Mainland EV makers battle for Hong Kong's electric-vehicle market — opportunities and challenges in data.</p><div class="meta">Data visualisation · Business</div><div class="more">Read more →</div></div></a>
+<a class="card span5  reveal" data-cat="infographics" href="https://wangfukcourt.netlify.app/" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">INFOGRAPHICS</span><img src="assets/info-wangfuk.jpg" alt="宏福苑大火，燒出香港老高住宅消防困局" loading="lazy"></div><div class="body"><h3>宏福苑大火，燒出香港老高住宅消防困局</h3><p>The Wang Fuk Court fire and Hong Kong's ageing high-rise fire-safety dilemma, told interactively.</p><div class="meta">Interactive · wangfukcourt.netlify.app</div><div class="more">Read more →</div></div></a>
+<a class="card span7  reveal" data-cat="infographics" href="https://hello761010.wixsite.com/my-site-3" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">INFOGRAPHICS</span><img src="assets/info-legco.jpg" alt="From Iron Pillars to New Paths: Legco's Generational Handover" loading="lazy"></div><div class="body"><h3>From Iron Pillars to New Paths: Legco's Generational Handover</h3><p>Age, background and turnover in Hong Kong's legislature — what the incoming cohort says about the city's politics.</p><div class="meta">Politics · Data analysis</div><div class="more">Read more →</div></div></a>
+<a class="card span4  reveal" data-cat="text" href="https://www.scmp.com/business/china-business/article/3363506/despite-geopolitical-tensions-chinas-rare-earth-producers-have-profitable-first-half" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SCMP</span><img src="assets/text-rare-earth.jpg" alt="Despite geopolitical tensions, China's rare earth producers have profitable first half" loading="lazy"></div><div class="body"><h3>Despite geopolitical tensions, China's rare earth producers have profitable first half</h3><p>Rare-earth producers post a profitable first half despite geopolitical tensions.</p><div class="meta">SCMP · Business</div><div class="more">Read more →</div></div></a>
+<a class="card span4 tilt-r reveal" data-cat="text" href="https://www.scmp.com/economy/china-economy/article/3363353/chinas-viral-dream-job-tough-labour-market-fuels-rush-unconventional-work" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SCMP</span><img src="assets/text-dream-job.jpg" alt="China's viral 'dream job': tough labour market fuels rush for unconventional work" loading="lazy"></div><div class="body"><h3>China's viral 'dream job': tough labour market fuels rush for unconventional work</h3><p>A tough labour market fuels a rush for unconventional work.</p><div class="meta">SCMP · Economy</div><div class="more">Read more →</div></div></a>
+<a class="card span4  reveal" data-cat="text" href="https://www.scmp.com/business/commodities/article/3362805/trading-hub-ambitions-see-hong-kongs-gold-imports-hit-11-year-high-june" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SCMP</span><img src="assets/text-gold.webp" alt="Trading hub ambitions see Hong Kong's gold imports hit 11-year high in June" loading="lazy"></div><div class="body"><h3>Trading hub ambitions see Hong Kong's gold imports hit 11-year high in June</h3><p>Hong Kong's gold imports hit an 11-year high as trading-hub ambitions grow.</p><div class="meta">SCMP · Commodities</div><div class="more">Read more →</div></div></a>
+<a class="card span4  reveal" data-cat="text" href="https://www.scmp.com/business/banking-finance/article/3362608/finance-firms-set-pour-more-investment-ai-amid-data-divide-fears" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SCMP</span><img src="assets/text-ai-finance.webp" alt="Finance firms set to pour more investment into AI amid data divide fears" loading="lazy"></div><div class="body"><h3>Finance firms set to pour more investment into AI amid 'data divide' fears</h3><p>Finance firms pour more investment into AI amid 'data divide' fears.</p><div class="meta">SCMP · Banking & Finance</div><div class="more">Read more →</div></div></a>
+<a class="card span4 tilt-r reveal" data-cat="text" href="https://www.scmp.com/business/china-business/article/3362376/chinese-investors-rush-private-funds-pouring-us12-trillion-securities" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SCMP</span><img src="assets/text-private-funds.webp" alt="Chinese investors rush into private funds" loading="lazy"></div><div class="body"><h3>Chinese investors rush into private funds, pouring US$1.2 trillion into securities</h3><p>Chinese investors rush into private funds, pouring US$1.2 trillion into securities.</p><div class="meta">SCMP · Business</div><div class="more">Read more →</div></div></a>
+<a class="card span4  reveal" data-cat="text" href="https://jour.hkbu.edu.hk/en/news-and-events/2026/01/14/south-africa-report-2025/sawed-off-horns-the-rhinos-trade-off-for-survival-in-south-africa/" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SOUTH AFRICA</span><img src="assets/text-rhino.jpg" alt="Sawed-Off Horns: The Rhino's Trade-Off for Survival in South Africa" loading="lazy"></div><div class="body"><h3>Sawed-Off Horns: The Rhino's Trade-Off for Survival in South Africa</h3><p>Dehorning rhinos to save them — field reporting from Kruger National Park.</p><div class="meta">HKBU Journalism · South Africa Report</div><div class="more">Read more →</div></div></a>
+<a class="card span6 tilt-l reveal" data-cat="text" href="https://www.scmp.com/lifestyle/travel-leisure/article/3359904/krugers-backstory-conservationists-protecting-south-africas-wildlife" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">TEXT · SCMP</span><img src="assets/text-kruger-backstory.jpg" alt="Kruger's backstory: the conservationists protecting South Africa's wildlife" loading="lazy"></div><div class="body"><h3>Kruger's backstory: the conservationists protecting South Africa's wildlife</h3><p>The conservationists protecting South Africa's wildlife, behind the scenes at Kruger.</p><div class="meta">SCMP · Travel & Leisure</div><div class="more">Read more →</div></div></a>
+<a class="card span6  reveal" data-cat="photo" href="https://www.instagram.com/p/DO9xK2mE4rT/" target="_blank" rel="noopener"><div class="cover c-red"><span class="tag">PHOTO STORY</span><img src="assets/photo-doha.jpg" alt="Doha's Falcon Souq keeps a century-old tradition alive" loading="lazy"></div><div class="body"><h3>Doha's Falcon Souq keeps a century-old tradition alive</h3><p>In Souq Waqif, falcons are heritage, status and serious money.</p><div class="meta">Photo essay · Doha · Instagram</div><div class="more">Read more →</div></div></a>
+<a class="card span6  reveal" data-cat="photo" href="https://www.instagram.com/p/DOxJlrQiR8y/" target="_blank" rel="noopener"><div class="cover c-green"><span class="tag">PHOTO STORY</span><span class="big">Kruger<br>Safari</span></div><div class="body"><h3>南非克魯格國家公園 年迎過百萬人次遊猎</h3><p>Kruger National Park welcomes over a million safari visitors a year.</p><div class="meta">Photo essay · South Africa · Instagram</div><div class="more">Read more →</div></div></a>
+<article class="card span6 tilt-r reveal" data-cat="podcast"><div class="cover c-red"><span class="tag">PODCAST</span><img src="assets/podcast-iwd.jpg" alt="International Women's Day: memories of women on HKBU campus" loading="lazy"></div><div class="body"><h3>International Women's Day: memories of women on HKBU campus</h3><p>Voices from campus on womanhood, memory and change — an audio feature for IWD.</p><div class="meta">Audio · Interview</div><div class="more">Link coming soon</div></div></article>
+<article class="card span6  reveal" data-cat="podcast"><div class="cover c-red"><span class="tag">PODCAST</span><img src="assets/podcast-nushu.jpg" alt="'Nüshu' Women-Only Language Exhibition Held at HKBU" loading="lazy"></div><div class="body"><h3>'Nüshu' Women-Only Language Exhibition Held at HKBU</h3><p>Inside the exhibition of Nüshu, the secret script created by women in Hunan.</p><div class="meta">Audio · Culture</div><div class="more">Link coming soon</div></div></article>
+  </div>
+</section>
+
+<section id="stockscope">
+  <div class="sec-head reveal"><span class="sec-num">p.04</span><h2>Data <span class="u">Product</span></h2><span class="sec-note">// not just articles</span></div>
+  <div class="stockscope reveal">
+    <div>
+      <h3>StockScope — <span>US Stock Research &amp; Learning Dashboard</span></h3>
+      <p>A live web app built with Python and Streamlit that combines a US-stock market dashboard with a beginner learning course — market overview, stock screener, individual stock research, and interactive lessons on technical analysis.</p>
+      <a class="btn primary" href="https://hello761010-gif-stockscope-dashboardapp-xubp9t.streamlit.app/" target="_blank" rel="noopener">Open StockScope →</a>
+    </div>
+    <div class="chart"><img src="assets/stockscope-cover.jpg" alt="StockScope dashboard cover" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85">
+      <span class="live">● LIVE APP</span>
+      <svg viewBox="0 0 400 300" preserveAspectRatio="none">
+        <polyline points="0,240 50,215 90,228 140,175 185,190 230,130 275,148 320,82 400,45"
+          fill="none" stroke="#ffc61a" stroke-width="6" stroke-linejoin="round"/>
+        <polyline points="0,265 60,250 120,255 180,225 240,205 300,180 400,150"
+          fill="none" stroke="#ff7bac" stroke-width="4" stroke-dasharray="10 8"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact reveal">
+    <h2>Get in<br>Touch!</h2>
+    <div class="contact-grid">
+      <div><h4>EMAIL</h4><a href="mailto:hello761010@gmail.com">hello761010@gmail.com</a></div>
+      <div><h4>PHONE</h4><div>Hong Kong<br><a href="tel:+85264054062">+852 6405 4062</a></div>
+      <div style="margin-top:.6rem">Mainland China<br><a href="tel:+8618030233714">+86 180 3023 3714</a></div></div>
+      <div><h4>BASED IN</h4><div>Hong Kong SAR<br>HKBU · Journalism '27</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 LIU Dake Thomas</span>
+  <span>Set in Archivo &amp; Space Grotesk · Built by hand, no templates</span>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+// Scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Filter tabs
+const btns=document.querySelectorAll('.filters button');
+const cards=document.querySelectorAll('#works .card');
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  const f=b.dataset.filter;
+  cards.forEach(c=>{
+    const show=f==='all'||c.dataset.cat===f;
+    c.classList.toggle('hidden',!show);
+    if(show){c.classList.add('in')}
+  });
+}));
+
+// Back to top
+const toTop=document.getElementById('toTop');
+addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>600),{passive:true});
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
