@@ -192,11 +192,11 @@ a.card:hover h3{text-decoration:underline;text-decoration-color:var(--yellow);te
 .deco g{transform-box:fill-box}
 .monkey-wrap{top:0;right:1rem;width:110px;transform-origin:50% 4%;animation:swing 3.6s infinite}
 @keyframes swing{
- 0%{transform:rotate(-7deg);animation-timing-function:cubic-bezier(.55,0,.85,.36)}
- 25%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.15,.64,.45,1)}
- 50%{transform:rotate(7deg);animation-timing-function:cubic-bezier(.55,0,.85,.36)}
- 75%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.15,.64,.45,1)}
- 100%{transform:rotate(-7deg)}}
+ 0%{transform:rotate(-7deg) translate(-3px,-1.5px);animation-timing-function:cubic-bezier(.55,0,.85,.36)}
+ 25%{transform:rotate(0deg) translate(0,1.6px);animation-timing-function:cubic-bezier(.15,.64,.45,1)}
+ 50%{transform:rotate(7deg) translate(3px,-1.5px);animation-timing-function:cubic-bezier(.55,0,.85,.36)}
+ 75%{transform:rotate(0deg) translate(0,1.6px);animation-timing-function:cubic-bezier(.15,.64,.45,1)}
+ 100%{transform:rotate(-7deg) translate(-3px,-1.5px)}}
 .monkey-body{transform-origin:50% 0;animation:counterSway 3.6s ease-in-out infinite}
 @keyframes counterSway{0%,100%{transform:rotate(2.2deg)}50%{transform:rotate(-2.2deg)}}
 .monkey-tail{transform-origin:8% 6%;animation:tailLag 3.6s ease-in-out -0.55s infinite}
@@ -210,11 +210,11 @@ a.card:hover h3{text-decoration:underline;text-decoration-color:var(--yellow);te
 .ele-head{transform-origin:18% 30%;animation:eleHeadBob 4.8s ease-in-out infinite}
 @keyframes eleHeadBob{0%,100%{transform:rotate(0deg) translateY(0)}45%{transform:rotate(1.6deg) translateY(2.5px)}70%{transform:rotate(.6deg) translateY(1px)}}
 .ele-ear{transform-origin:88% 22%;animation:eleEarFlap 4.8s ease-in-out infinite}
-@keyframes eleEarFlap{0%,58%,100%{transform:rotate(0deg) scaleX(1)}68%{transform:rotate(-5deg) scaleX(.9)}78%{transform:rotate(2.5deg) scaleX(1.03)}88%{transform:rotate(-2deg) scaleX(.96)}}
+@keyframes eleEarFlap{0%,52%,100%{transform:rotate(0deg) scaleX(1)}60%{transform:rotate(-2.4deg) scaleX(.95)}68%{transform:rotate(-5.2deg) scaleX(.9)}76%{transform:rotate(-1deg) scaleX(.98)}83%{transform:rotate(2.4deg) scaleX(1.03)}90%{transform:rotate(.8deg) scaleX(1.01)}95%{transform:rotate(-1.2deg) scaleX(.97)}}
 .ele-trunk{transform-origin:12% 6%;animation:eleTrunkSway 4.8s ease-in-out infinite}
-@keyframes eleTrunkSway{0%,100%{transform:rotate(0deg)}35%{transform:rotate(4.5deg)}60%{transform:rotate(6deg)}82%{transform:rotate(-2deg)}}
+@keyframes eleTrunkSway{0%,100%{transform:rotate(-.6deg)}18%{transform:rotate(1.8deg)}38%{transform:rotate(4.6deg)}55%{transform:rotate(6deg)}70%{transform:rotate(3.4deg)}86%{transform:rotate(-1.6deg)}}
 .ele-trunk-tip{transform-origin:30% 10%;animation:eleTrunkCurl 4.8s ease-in-out -0.7s infinite}
-@keyframes eleTrunkCurl{0%,100%{transform:rotate(0deg)}40%{transform:rotate(-13deg)}65%{transform:rotate(-18deg)}85%{transform:rotate(5deg)}}
+@keyframes eleTrunkCurl{0%,100%{transform:rotate(1deg)}22%{transform:rotate(-6deg)}42%{transform:rotate(-13deg)}60%{transform:rotate(-18deg)}76%{transform:rotate(-9deg)}90%{transform:rotate(4deg)}}
 .ele-tail{transform-origin:50% 4%;animation:eleTailSwish 2.9s ease-in-out infinite}
 @keyframes eleTailSwish{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-9deg)}}
 .gir-head{transform-origin:22% 92%;animation:giraffeSway 6s ease-in-out infinite}
@@ -237,13 +237,13 @@ a.card:hover h3{text-decoration:underline;text-decoration-color:var(--yellow);te
  96%{transform:translateX(2vw) scaleX(-1)}
  98%,100%{transform:translateX(2vw) scaleX(1)}}
 .camel-body{animation:camelBob 1.6s ease-in-out infinite}
-@keyframes camelBob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-3.2px)}}
+@keyframes camelBob{0%,50%,100%{transform:translateY(.6px) rotate(.25deg)}25%,75%{transform:translateY(-3px) rotate(-.3deg)}}
 .camel-neck{transform-origin:12% 92%;animation:neckBob 1.6s ease-in-out infinite}
 @keyframes neckBob{0%,50%,100%{transform:rotate(1.8deg)}25%,75%{transform:rotate(-1.6deg)}}
 .camel-leg{transform-origin:50% 4%}
 .leg-a{animation:legSwing 1.6s ease-in-out infinite}
 .leg-b{animation:legSwing 1.6s ease-in-out -0.8s infinite}
-@keyframes legSwing{0%,100%{transform:rotate(15deg) translateY(0)}25%{transform:rotate(0deg) translateY(-3.5px)}50%{transform:rotate(-15deg) translateY(0)}75%{transform:rotate(0deg) translateY(-1px)}}
+@keyframes legSwing{0%{transform:rotate(16deg) translateY(0)}30%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(-15deg) translateY(0)}62%{transform:rotate(-9deg) translateY(-4.5px)}78%{transform:rotate(4deg) translateY(-3.5px)}100%{transform:rotate(16deg) translateY(0)}}
 .camel-tail{transform-origin:50% 4%;animation:tailSwish 1.6s ease-in-out -0.4s infinite}
 @keyframes tailSwish{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
 .falcon-wrap{top:.3rem;left:0;width:112px;z-index:1;animation:falconFly 17s linear infinite}
@@ -389,6 +389,24 @@ footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justif
 }
 @media(prefers-reduced-motion:reduce){
   .deco2,.deco2 *,.ticker-strip div,.stock-ticker div,.type-cursor,.hero-star,.candle{animation:none!important}
+}
+
+/* SA/ME scene visibility fix: later .group mobile padding shorthand was overriding reserved bottom space */
+.g-sa{padding-bottom:246px}
+.g-sa .group-art{height:218px}
+@media(max-width:1100px) and (min-width:861px){
+  .g-sa{padding-bottom:252px}
+  .g-sa .group-art{height:224px}
+}
+@media(max-width:860px){
+  .g-sa{padding-bottom:208px}
+  .g-me{padding-bottom:184px}
+  .g-sa .group-art{height:180px;width:700px;left:50%;right:auto;transform:translateX(-48%)}
+  .g-me .group-art{height:150px}
+}
+@media(max-width:480px){
+  .g-sa{padding-bottom:200px}
+  .g-sa .group-art{height:172px;width:680px;transform:translateX(-48%)}
 }
 </style>
 </head>
