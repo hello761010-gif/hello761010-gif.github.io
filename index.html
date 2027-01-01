@@ -15,7 +15,7 @@
   --shadow:8px 8px 0 var(--ink);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;font-size:87.5%}
 body{background:var(--paper);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;overflow-x:hidden}
 ::selection{background:var(--yellow)}
 h1,h2,h3,.display{font-family:"Archivo",sans-serif}
@@ -35,13 +35,13 @@ nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:3px 
 .nav-cta:hover{background:var(--yellow);color:var(--ink);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;padding:4.5rem 1.4rem 5rem;max-width:1240px;margin:0 auto}
+.hero{position:relative;padding:4.5rem 1.4rem 5rem;max-width:1085px;margin:0 auto}
 .hero-kicker{display:inline-block;background:var(--teal);color:#fff;font-weight:700;letter-spacing:.18em;
   font-size:.8rem;padding:.4rem .9rem;transform:rotate(-1.5deg);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
-.hero h1{font-size:clamp(3.4rem,11vw,8.5rem);line-height:.88;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin:1.4rem 0 .4rem}
+.hero h1{font-size:clamp(3.4rem,9.6vw,8.5rem);line-height:.88;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin:1.4rem 0 .4rem}
 .hero h1 .outline{color:transparent;-webkit-text-stroke:3px var(--ink)}
 .hero h1 .hl{background:linear-gradient(transparent 58%,var(--yellow) 58%)}
-.hero-sub{font-size:clamp(1.05rem,2.4vw,1.45rem);font-weight:500;max-width:640px;line-height:1.5}
+.hero-sub{font-size:clamp(1.05rem,2.1vw,1.45rem);font-weight:500;max-width:560px;line-height:1.5}
 .hero-sub b{background:none;padding:0;border:none;font-weight:inherit}
 .hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:2.5rem;align-items:start}
 .portrait{position:relative;transform:rotate(2.5deg);margin-top:3.55rem;align-self:start}
@@ -53,7 +53,7 @@ nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:3px 
   display:flex;align-items:flex-end;padding:1.2rem}
 .portrait .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .portrait .ph{position:relative;overflow:hidden}
-.portrait .ph span{position:relative;z-index:1;font-family:"Archivo";font-weight:900;color:#fff;font-size:clamp(2rem,5vw,3.4rem);line-height:.95;text-transform:uppercase}
+.portrait .ph span{position:relative;z-index:1;font-family:"Archivo";font-weight:900;color:#fff;font-size:clamp(2rem,4.4vw,3.4rem);line-height:.95;text-transform:uppercase}
 .portrait .tape{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-3deg);
   background:rgba(255,198,26,.85);border:2px dashed rgba(22,19,14,.5);padding:.25rem 1.6rem;
   font-family:"Special Elite",monospace;font-size:.85rem}
@@ -74,10 +74,10 @@ nav{position:sticky;top:0;z-index:100;background:var(--paper);border-bottom:3px 
 @keyframes scroll{to{transform:translateX(-50%)}}
 
 /* ---------- SECTIONS ---------- */
-section{max-width:1240px;margin:0 auto;padding:5rem 1.4rem 2rem}
+section{max-width:1085px;margin:0 auto;padding:5rem 1.4rem 2rem}
 .sec-head{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:2.6rem;flex-wrap:wrap}
 .sec-num{font-family:"Special Elite",monospace;background:var(--ink);color:var(--yellow);padding:.3rem .7rem;transform:rotate(-3deg);font-size:1rem}
-.sec-head h2{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.sec-head h2{font-size:clamp(2.2rem,5.25vw,4rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
 .sec-head h2 .u{box-shadow:inset 0 -.32em var(--pink)}
 .sec-note{font-family:"Special Elite",monospace;opacity:.75}
 
@@ -122,7 +122,7 @@ a.card:hover h3{text-decoration:underline;text-decoration-color:var(--yellow);te
 .card:hover{transform:translate(-4px,-4px) rotate(-.4deg);box-shadow:13px 13px 0 var(--ink)}
 .card .cover{aspect-ratio:16/10;position:relative;display:flex;align-items:flex-end;padding:1rem;border-bottom:3px solid var(--ink)}
 .card .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card .cover .big{position:relative;z-index:1;font-family:"Archivo";font-weight:900;color:#fff;font-size:clamp(1.6rem,3.4vw,2.6rem);
+.card .cover .big{position:relative;z-index:1;font-family:"Archivo";font-weight:900;color:#fff;font-size:clamp(1.6rem,3vw,2.6rem);
   line-height:.95;text-transform:uppercase;text-shadow:3px 3px 0 rgba(22,19,14,.85)}
 .tag{position:absolute;z-index:2;top:.8rem;left:.8rem;font-family:"Archivo";font-weight:900;font-size:.72rem;
   letter-spacing:.1em;padding:.3rem .7rem;border:2.5px solid var(--ink);background:var(--yellow);transform:rotate(-3deg)}
@@ -149,7 +149,7 @@ a.card:hover h3{text-decoration:underline;text-decoration-color:var(--yellow);te
 .group .works{position:relative;z-index:2}
 .group-head{position:relative;z-index:2;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
 .group-head .gnum{font-family:"Special Elite",monospace;background:var(--ink);color:var(--yellow);padding:.25rem .65rem;transform:rotate(-3deg)}
-.group-head h3{font-family:"Archivo";font-weight:900;font-size:clamp(1.9rem,5vw,3.2rem);text-transform:uppercase;letter-spacing:-.02em;line-height:1}
+.group-head h3{font-family:"Archivo";font-weight:900;font-size:clamp(1.9rem,4.4vw,3.2rem);text-transform:uppercase;letter-spacing:-.02em;line-height:1}
 .group-head .gnote{font-family:"Special Elite",monospace;opacity:.75}
 .group-art{position:absolute;left:0;right:0;bottom:0;width:100%;height:190px;z-index:1;pointer-events:none}
 .g-scmp{background-color:#fffaf0;background-image:
@@ -270,7 +270,7 @@ a.card:hover h3{text-decoration:underline;text-decoration-color:var(--yellow);te
 /* stockscope */
 .stockscope{background:var(--ink);color:var(--paper);border:3px solid var(--ink);box-shadow:12px 12px 0 var(--red);
   padding:2.6rem;display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:center;transform:rotate(-.5deg)}
-.stockscope h3{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;line-height:1.05;margin-bottom:1rem}
+.stockscope h3{font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:900;line-height:1.05;margin-bottom:1rem}
 .stockscope h3 span{color:var(--yellow)}
 .stockscope p{line-height:1.7;font-size:1.05rem;opacity:.92;margin-bottom:1.6rem}
 .chart{border:3px solid var(--paper);aspect-ratio:4/3;position:relative;overflow:hidden;
@@ -285,7 +285,7 @@ a.card:hover h3{text-decoration:underline;text-decoration-color:var(--yellow);te
 /* contact */
 .contact{background:var(--yellow);border:3px solid var(--ink);box-shadow:12px 12px 0 var(--ink);
   padding:3rem 2.6rem;transform:rotate(.5deg);margin-bottom:5rem}
-.contact h2{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:900;text-transform:uppercase;line-height:.95}
+.contact h2{font-size:clamp(2.4rem,6.1vw,4.6rem);font-weight:900;text-transform:uppercase;line-height:.95}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.2rem}
 .contact-grid h4{font-family:"Archivo";font-weight:900;letter-spacing:.14em;font-size:.85rem;margin-bottom:.6rem}
 .contact-grid a,.contact-grid div{font-size:1.12rem;font-weight:700;line-height:1.6;word-break:break-word}
@@ -293,7 +293,7 @@ a.card:hover h3{text-decoration:underline;text-decoration-color:var(--yellow);te
 .contact-grid a:hover{background:var(--ink);color:var(--yellow)}
 
 footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justify-content:space-between;
-  flex-wrap:wrap;gap:1rem;font-weight:700;max-width:1240px;margin:0 auto}
+  flex-wrap:wrap;gap:1rem;font-weight:700;max-width:1085px;margin:0 auto}
 #toTop{position:fixed;right:1.4rem;bottom:1.4rem;z-index:100;width:54px;height:54px;border-radius:50%;
   background:var(--red);color:#fff;border:3px solid var(--ink);font-size:1.4rem;font-weight:900;cursor:pointer;
   box-shadow:5px 5px 0 var(--ink);opacity:0;pointer-events:none;transition:.25s}
@@ -497,6 +497,59 @@ footer{border-top:3px solid var(--ink);padding:1.6rem 1.4rem;display:flex;justif
  97%,100%{transform:translate(2vw,0) scaleX(1) rotate(0deg)}}
 .falcon-bob,.falcon-head,.falcon-tail,.wing-l,.wing-r{animation-duration:2.53s}
 @media(prefers-reduced-motion:reduce){.monkey-cheek,.ele-jaw,.trunk-wave,.grass,.dust-mote,.distant-birds,.bird-flap,.heat,.acacia-pods,.palm-fronds,.sand-ripple,.camel-dust,.falcon-wrap{animation:none!important}}
+
+/* ===== global scale-down one notch (~12.5%): px-based sizes synced with 87.5% root font ===== */
+:root{--shadow:7px 7px 0 var(--ink)}
+.group-art{height:166px}
+.g-info::after{height:96px}
+.g-sa::before{width:105px;height:105px}
+.g-me .arches{height:105px;background-size:105px 105px}
+.g-pod::after{bottom:23px;height:61px}
+.g-sa,.g-me{padding-bottom:208px}
+.g-sa .group-art,.g-me .group-art{height:187px}
+.g-sa .group-head{padding-right:121px}
+.monkey-wrap{width:96px}
+.camel-wrap{width:179px;bottom:7px}
+.falcon-wrap{width:98px}
+.g-scmp,.g-info,.g-pod{padding-bottom:172px}
+.g-scmp .group-art,.g-info .group-art,.g-pod .group-art{height:151px}
+.g-scmp .group-art{bottom:26px}
+.ticker-strip{height:26px}
+.g-pod .group-head{padding-right:105px}
+.mic-wrap{width:80px}
+.stock-ticker{height:30px}
+.stamp{width:91px}
+.stamp-contact{width:84px}
+.postmark{width:131px}
+#toTop{width:47px;height:47px}
+.reveal{transform:translateY(30px)}
+.g-sa{padding-bottom:215px}
+.g-sa .group-art{height:191px}
+@media(max-width:1100px) and (min-width:861px){
+  .g-sa{padding-bottom:220px}
+  .g-sa .group-art{height:196px}
+}
+@media(max-width:860px){
+  .group-art{height:114px}
+  .g-sa .group-head{padding-right:84px}
+  .monkey-wrap{width:74px}
+  .camel-wrap{width:116px;bottom:5px}
+  .falcon-wrap{width:67px}
+  .g-scmp,.g-info,.g-pod{padding-bottom:138px}
+  .g-scmp .group-art,.g-info .group-art,.g-pod .group-art{height:117px}
+  .g-pod .group-head{padding-right:74px}
+  .mic-wrap{width:58px}
+  .stamp-about{width:63px}
+  .stamp-contact{width:60px}
+  .g-sa{padding-bottom:182px}
+  .g-me{padding-bottom:161px}
+  .g-sa .group-art{height:158px;width:613px}
+  .g-me .group-art{height:131px}
+}
+@media(max-width:480px){
+  .g-sa{padding-bottom:175px}
+  .g-sa .group-art{height:151px;width:595px}
+}
 </style>
 </head>
 <body>
